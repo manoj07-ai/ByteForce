@@ -41,16 +41,23 @@ def test_dashboard_results():
 
 
 @pytest.mark.skipif(not (PREDICTIONS / "teacher_review_2025.csv").exists(), reason="Run Notebook 9")
-def test_demo_scopes(monkeypatch):
+def test_demo_scopes(monkeypatch, tmp_path):
     import pandas as pd
     from fastapi import HTTPException
-    from backend.app import app, build_workspaces, dashboard
+    from backend import app as service
+    from backend.app import app, build_workspaces, dashboard, health
     from configs.settings import PROCESSED
 
     raw = pd.read_parquet(PROCESSED / "synthetic_student_learning_outcomes.parquet")
     workspaces = build_workspaces()
     monkeypatch.setattr(app.state, "workspaces", workspaces, raising=False)
     assert len(workspaces) == 29
+    monkeypatch.setattr(service, "dist", tmp_path)
+    with pytest.raises(HTTPException) as error:
+        health()
+    assert error.value.status_code == 503
+    (tmp_path / "index.html").write_text("<html></html>", encoding="utf8")
+    assert health() == {"status": "ok"}
     for (role, key) in workspaces:
         payload = dashboard(role, key)
         json.dumps(payload, allow_nan=False)

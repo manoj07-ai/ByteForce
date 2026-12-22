@@ -1,0 +1,4 @@
+*.npz binary
+*.parquet binary
+data/processed/test_features.csv text eol=lf
+data/predictions/*.csv text eol=lf

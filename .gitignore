@@ -25,5 +25,11 @@ secrets.*
 *.parquet
 *.zip
 *.log
+# Only the synthetic dashboard inputs belong in the deployment.
+!/data/processed/synthetic_student_learning_outcomes.parquet
+!/data/processed/test_features.csv
+!/data/predictions/shap_2025.csv
+!/data/predictions/teacher_review_2025.csv
+!/artifacts/models/logistic.npz
 .vscode/
 .idea/

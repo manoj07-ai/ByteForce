@@ -179,6 +179,13 @@ async def lifespan(app):
 app = FastAPI(lifespan=lifespan)
 
 
+@app.get("/healthz")
+def health():
+    if len(app.state.workspaces) != 29 or not (dist / "index.html").is_file():
+        raise HTTPException(503, "Dashboard not ready")
+    return {"status": "ok"}
+
+
 @app.get("/api/dashboard")
 def dashboard(role: str = "Divisional Office", assignment: str = ""):
     # Local synthetic demo. Switching workspaces is not authentication.

@@ -1,6 +1,31 @@
 # ByteForce | Which school groups may need help?
 
-We use made-up school results to find skills that students find hard. We want to see if a group has low scores year after year. So far, we have looked at past results only.
+We use synthetic school results to study learning gaps and test group warnings for 2025.
+
+## Deploy the hackathon demo
+
+The [Render Blueprint](render.yaml) runs React and FastAPI together. Anyone can switch roles and see synthetic student records. Use only synthetic data. Review decisions disappear on refresh.
+
+1. Push the configuration and the five synthetic files listed below to the same Git branch.
+2. In Render, choose **New → Blueprint**, connect the ByteForce repository and select that branch. Review the single free web service before applying.
+3. Open the service URL and check `/healthz`. It should return `{"status":"ok"}`. Open Division 1 and check that the 2025 watchlist has 65 warnings.
+
+The Blueprint disables automatic deployments after setup. Use a manual deploy for later versions. See [Render's Blueprint guide](https://render.com/docs/infrastructure-as-code).
+
+To test locally with Docker, run these commands from the project root and open http://127.0.0.1:10000/.
+
+```sh
+docker build -t byteforce-demo:local .
+docker run --rm -p 127.0.0.1:10000:10000 byteforce-demo:local
+```
+
+The image builds the UI and serves a saved model without retraining. Keep these five inputs together when updating the demo.
+
+- `artifacts/models/logistic.npz`
+- `data/processed/synthetic_student_learning_outcomes.parquet`
+- `data/processed/test_features.csv`
+- `data/predictions/shap_2025.csv`
+- `data/predictions/teacher_review_2025.csv`
 
 ## Show the project in two minutes
 
