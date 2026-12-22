@@ -1,0 +1,14 @@
+pandas>=2.2,<3
+numpy>=1.26,<2.3
+matplotlib>=3.8,<4
+seaborn>=0.13,<1
+plotly>=5,<7
+scikit-learn>=1.5,<2
+xgboost>=2,<4
+shap>=0.46,<1
+joblib>=1.4,<2
+notebook>=7,<8
+fastapi>=0.115,<1
+streamlit>=1.40,<2
+pytest>=8,<10
+packaging>=23
