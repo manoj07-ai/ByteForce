@@ -1,6 +1,6 @@
 # Proposed architecture
 
-Only configuration, directory boundaries and environment checks exist in Phase 0. All data relationships and the feasibility of forecasting are pending dataset inspection.
+Phase 1 implements inspection and validation for a synthetic same-grade panel. See [coverage](03_data_understanding.md). The remaining stages are proposals.
 
 1. **Inspect.** Read immutable originals from `data/raw`. Inventory files and validate schemas, grain, joins and timing before choosing a unit of analysis.
 2. **Prepare.** Record quality issues and cleaning decisions in docs. Write derived copies to `data/interim`. Use notebooks for exploration and move repeatable operations into `src/data`.

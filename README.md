@@ -1,6 +1,6 @@
 # ByteForce
 
-Predictive analytics and early warning for student learning outcomes. Phase 0 sets up a Python workspace. The Eedi dataset has not been inspected. No preprocessing, model, API, dashboard or database has been implemented.
+Predictive analytics and early warning for student learning outcomes. Phase 1 validates a fictional six-year assessment panel for same-grade group forecasting. No model, API, dashboard or database has been implemented.
 
 ## Install and verify
 
@@ -31,9 +31,9 @@ ByteForce/
 |-- artifacts/{models,figures,metrics}/
 |-- backend/
 |-- dashboard/
-|-- tests/test_setup.py
+|-- tests/{test_setup,test_data_validation}.py
 |-- docs/                         # 01 through 12
-|-- scripts/verify_environment.py
+|-- scripts/{verify_environment,generate_synthetic_learning_outcomes}.py
 |-- requirements.txt
 |-- pyproject.toml
 |-- .env.example
@@ -41,16 +41,17 @@ ByteForce/
 `-- README.md
 ```
 
-## Place the Eedi download
+## Reproduce the synthetic audit
 
-Copy the original Eedi NeurIPS 2020 Education Challenge download into `data/raw/` after it finishes. Keep original names and directory structure. Preserve archives unchanged. If extraction is needed, use a separate subdirectory and keep the archive. Keep credentials outside the dataset. Confirm the files are ignored with `git status --ignored --short data/raw`. Never force-add data or commit notebook outputs containing student records.
+Copy the supplied synthetic_student_learning_outcomes.csv unchanged into data/raw/. The raw CSV is ignored by Git. The supplied generator in scripts/ is retained for provenance. Never regenerate over the supplied snapshot.
 
-## Phase 1 plan
+From the repository root in PowerShell, after installation:
 
-1. Record source, version, usage terms, file sizes and checksums. Inspect formats and encodings read-only.
-2. Document the grain of each file, field meanings, types, missingness, duplicates and distributions. Distinguish observed properties from interpretations.
-3. Validate candidate relationships using key coverage and join cardinality. Investigate whether learner history, competencies and assessment order can be established reliably.
-4. Record whether future outcomes can be separated from information available at prediction time. If evidence is insufficient, revise the scope before proceeding.
-5. Deliver an inventory, dictionary, relationship map and open questions in [Data understanding](docs/03_data_understanding.md). Log issues in [Data quality](docs/04_data_quality.md) and decisions in the [decision log](docs/12_decision_log.md). Keep this phase read-only.
+```powershell
+.\.venv\Scripts\python.exe -m nbconvert --execute --to notebook --inplace notebooks/01_data_understanding.ipynb
+.\.venv\Scripts\python.exe -m pytest -q
+```
 
-See the [problem definition](docs/01_problem_definition.md), [proposed architecture](docs/02_system_architecture.md) and [documentation directory](docs/) for the provisional workflow.
+Snapshot tests skip if the CSV is absent. The [executed notebook](notebooks/01_data_understanding.ipynb) writes eight PNGs to artifacts/figures/ and three audit tables to artifacts/metrics/.
+
+Read the [synthetic data card](docs/SYNTHETIC_DATASET_README.md), [coverage and forecast design](docs/03_data_understanding.md), [quality report](docs/04_data_quality.md) and [decision log](docs/12_decision_log.md). The 55% cutoff is experimental. This project does not establish individual risk or real-world effectiveness.
