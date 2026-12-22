@@ -1,57 +1,98 @@
-# ByteForce
+# ByteForce | Which school groups may need help?
 
-Predictive analytics and early warning for student learning outcomes. Phase 1 validates a fictional six-year assessment panel for same-grade group forecasting. No model, API, dashboard or database has been implemented.
+We use made-up school results to find skills that students find hard. We want to see if a group has low scores year after year. So far, we have looked at past results only.
 
-## Install and verify
+## Show the project in two minutes
 
-From the repository root with Python 3.11 on Windows PowerShell:
+1. Open [Check the data](notebooks/01_data_understanding.ipynb). Show the first three rows. One student has several scores because we test several skills.
+2. Point to the yearly chart. Each year has 864 students. We can compare the same 576 groups across six years. The students in each class change.
+3. Open [Find learning gaps](notebooks/02_exploratory_analysis.ipynb). Show the orange bar. Geometry Basics had the lowest average in every grade.
+4. Show the line chart. Cluster 06 stayed below 55% for five years. We chose 55% for this example. It is not an official pass mark.
+5. Ask what a teacher could check next. For example, which geometry questions did students miss most often?
+
+## Run the demo
+
+Use the existing Python environment in Jupyter. Open each notebook and choose **Run All**. You can also read the saved results without running any code.
+
+The notebooks use only pandas, NumPy and Matplotlib. Keep the original file at `data/raw/synthetic_student_learning_outcomes.csv`. Both notebooks read it directly. They leave it unchanged.
+
+For a new computer with Python 3.11, run these commands in the project folder.
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe -m scripts.verify_environment
-.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m pip install notebook numpy pandas matplotlib
+.\.venv\Scripts\python.exe -m notebook
 ```
 
-To repeat the verified Windows Python 3.11 install, substitute `requirements-windows-py311.txt` for `requirements.txt` in the install command. The snapshot pins direct and transitive dependencies for this platform only. Refresh it with `python -m pip freeze` from a clean, verified virtual environment after dependency changes.
+## Read more or run every check
 
-On macOS or Linux, create the environment with `python3.11 -m venv .venv` and substitute `.venv/bin/python` in the remaining commands. The verifier exits nonzero for missing directories, incompatible Python or missing or out-of-range packages.
+- [What is in the file?](docs/03_data_understanding.md)
+- [How did we check it?](docs/04_data_quality.md)
+- [What did we find?](docs/05_exploratory_analysis.md)
+- [Why did we make these choices?](docs/12_decision_log.md)
 
-Set optional environment variables in your shell as shown in `.env.example`. No dotenv loader is needed. Defaults are seed 42 and INFO logging. Future experiments should pass the seed explicitly to randomized operations and record exact versions.
-
-## Project structure
-
-```text
-ByteForce/
-|-- data/{raw,interim,processed,predictions}/
-|-- notebooks/
-|-- src/{data,features,models,evaluation,explainability,recommendations}/
-|-- configs/settings.py
-|-- artifacts/{models,figures,metrics}/
-|-- backend/
-|-- dashboard/
-|-- tests/{test_setup,test_data_validation}.py
-|-- docs/                         # 01 through 12
-|-- scripts/{verify_environment,generate_synthetic_learning_outcomes}.py
-|-- requirements.txt
-|-- pyproject.toml
-|-- .env.example
-|-- .gitignore
-`-- README.md
-```
-
-## Reproduce the synthetic audit
-
-Copy the supplied synthetic_student_learning_outcomes.csv unchanged into data/raw/. The raw CSV is ignored by Git. The supplied generator in scripts/ is retained for provenance. Never regenerate over the supplied snapshot.
-
-From the repository root in PowerShell, after installation:
+The full project also saves a copy in Parquet, a file format for tables. That step needs PyArrow. The tests use pytest. Neither is needed for the demo.
 
 ```powershell
-.\.venv\Scripts\python.exe -m nbconvert --execute --to notebook --inplace notebooks/01_data_understanding.ipynb
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m scripts.verify_environment
+.\.venv\Scripts\python.exe -m scripts.build_reports
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Snapshot tests skip if the CSV is absent. The [executed notebook](notebooks/01_data_understanding.ipynb) writes eight PNGs to artifacts/figures/ and three audit tables to artifacts/metrics/.
+Use `requirements-windows-py311.txt` in place of `requirements.txt` for the exact Windows setup. The report script saves charts in `artifacts/figures`, tables in `artifacts/metrics` and the checked copy in `data/processed`. Git skips those folders' outputs and the original CSV.
 
-Read the [synthetic data card](docs/SYNTHETIC_DATASET_README.md), [coverage and forecast design](docs/03_data_understanding.md), [quality report](docs/04_data_quality.md) and [decision log](docs/12_decision_log.md). The 55% cutoff is experimental. This project does not establish individual risk or real-world effectiveness.
+## Andhra Pradesh demo
+
+The updated CSV includes [12 town markers](configs/andhra_pradesh.tsv). The first notebook shows the map. These are real places with fictional school assignments. Never use these results to judge local schools. See [location sources](docs/andhra_pradesh.md).
+
+Run the report script above to rebuild both the Parquet file and `data/processed/synthetic_andhra_pradesh_demo.csv` with the demo locations.
+
+## Phase 3
+
+Open [Notebook 3](03_feature_engineering.ipynb) to see how we use two years of results to prepare a question about the next year. Run all cells or use `python -m src.features.group_features`. See the [file guide](docs/06_feature_engineering.md) for the six files it saves.
+
+## Phase 4 · First prediction
+
+Run [Notebook 4](notebooks/04_baseline.ipynb) after Notebook 3. It checks how well the 2023 score predicts whether the next class will average below 55% in 2024. See [the results](docs/08_model_evaluation.md).
+
+## Logistic regression
+
+Run [Notebook 5](notebooks/05_logistic_regression.ipynb) after preparing the group files. Run `python -m src.models.logistic` to save the trained model and predictions. Open [the interactive report](ByteForce.html#next) to compare the two methods at the same number of warnings.
+
+## Compare three methods
+
+Open [Notebook 6](notebooks/06_xgboost.ipynb) or run `python -m src.models.boosted` after preparing the group files. This step needs XGBoost from the full project requirements. Open [the simple walkthrough](ByteForce.html) to see all the steps and try different numbers of warnings. The HTML works offline.
+
+## 2025 final test
+
+See [the final results](ByteForce.html#final) or [Notebook 7](notebooks/07_final_test.ipynb). Run `python -m src.evaluation.final_logistic` with the saved logistic model and prepared group files to reproduce the CSV results.
+
+## Explain a warning
+
+Open [Why did this group get a warning?](ByteForce.html#why) or [Notebook 8](notebooks/08_explain_warnings.ipynb). The [guide](docs/09_explainability.md) explains each number and how to run SHAP again.
+
+## Teacher review
+
+Open [the activity suggestions](ByteForce.html#review) or [Notebook 9](notebooks/09_teacher_recommendations.ipynb). See [how to review and export drafts](docs/10_recommendation_engine.md). Decisions stay in the open page until you refresh or close it.
+
+## Open the live dashboard
+
+Run this command from the project folder after installing the full requirements.
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run dashboard/app.py --server.address=127.0.0.1 --server.port=8501
+```
+
+Open [ByteForce](http://127.0.0.1:8501). Use Overview to filter the 2025 results. Explore a group shows earlier scores and the reasons for the estimate. Teacher review covers the 95 warnings. Download selected reviews before refreshing. No decisions are sent or stored on a server after the session.
+
+The app reads saved group results. To rebuild missing local files from the synthetic CSV, run these commands in order with the project environment active.
+
+```powershell
+python -m scripts.build_reports
+python -m src.features.group_features
+python -m src.models.logistic
+python -m src.evaluation.final_logistic
+python -m src.explainability.group_shap
+python -m src.recommendations.engine
+```

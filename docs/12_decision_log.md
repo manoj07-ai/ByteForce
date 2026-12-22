@@ -1,48 +1,49 @@
-# Decision log
+# Why we made these choices
 
-## Objective
+## Setting up
 
-Track decisions and why they were made.
+We use Python 3.11 in a separate folder so other projects can keep their own tools. We keep the original data out of Git and save our work in separate files.
 
-## Input
+## Checking the data
 
-Project brief and verified evidence.
+We switched from Eedi to a smaller set of made-up school results. We can check six years quickly. We compare the same grade each year because the students move up. We use ten scores as the smallest group size because that is the smallest count in this file.
 
-## Methodology
+## Comparing scores
 
-Append rationale, impact and review triggers at each phase.
+We leave blanks alone. We use 55% as an example and check the average before rounding. We look at 2020 to 2024 and keep 2025 for the final test. The first file check covered all six years.
 
-## Output
+We call a group consistently low if its average stayed below 55% every year. We count attendance once per student per year and class staffing once per school per year to avoid counting the same number eight times.
 
-Decision history.
+## Giving a short demo
 
-## Technical decisions
+Both notebooks read the CSV using pandas. NumPy helps count low scores. Matplotlib draws the charts. The full checks and file exports run separately so the demo is easy to follow.
 
-### Phase 0
+See [the data checks](04_data_quality.md) and [the results](05_exploratory_analysis.md).
 
-- Use the ByteForce repository root to keep one project and one set of setup commands.
-- Isolate Python 3.11 in a local virtual environment to avoid global package conflicts. Declare package ranges and check installed versions.
-- Resolve paths relative to the configuration module so launch directories cannot redirect data access. Centralize logging and a default seed for repeatable experiments.
-- Track directory markers only under data and artifacts to keep student information and generated outputs out of Git.
-- Defer schema, target and split decisions until real data establish what can be measured. Defer services and database setup to avoid premature infrastructure.
+## Preparing the inputs
 
-### Phase 1
+We match the same group exactly one year apart. That keeps an older result from filling a gap. We count available scores separately from students because some scores are blank. We keep next year's answers in separate files to avoid using them by mistake. See [the worked example](06_feature_engineering.md).
 
-- Replace Eedi with the supplied synthetic snapshot for a bounded six-year experiment. Preserve the original CSV and data card. Keep the generator under scripts for provenance without executing it.
-- Match groups at fixed grade because all 576 keys recur annually while individual students advance. Competency determines subject, so adding subject would be redundant.
-- Use only valid scores for group means and require ten on both sides for this audit. This matches the documented simulation floor. Revisit sampling uncertainty before modeling.
-- Compare unrounded future means strictly against the experimental 55% cutoff. Never use individual Status as the outcome or fill in missing future observations.
-- Reserve 2020 as initial history. Plan training origins 2021 and 2022, validation 2023 and testing 2024, with outcomes one year later. Preserve time order and fit any future transformations only on training examples. Aggregate 2025 coverage has been inspected. Exclude that period from design and tuning.
-- Retain executed outputs for this fictional snapshot only. Keep raw files, local category lists, group tables and PNGs ignored by Git. Reassess notebook sharing before any real data use.
+## First prediction rule
 
-## Validation
+We start with last year's average because anyone can check the prediction by hand. We count missed groups and false alarms because accuracy alone can hide missed warnings. The first check uses 2024 outcomes only.
 
-All structural counts were zero and all five transitions retained every group. See [quality checks](04_data_quality.md) and [coverage](03_data_understanding.md).
+## Comparing warnings
 
-## Limitations
+We chose the same 95 warnings as the baseline so both methods ask teachers to do the same amount of work. We kept the model inputs and settings fixed before looking at validation results. We used NumPy for training to keep the demo dependencies simple. The 2025 answers remain outside this comparison.
 
-One-year holdouts cannot establish generalization across varied academic conditions. Results apply only to the simulation.
+## XGBoost
 
-## Findings
+We kept the same seven clues, training years and 95-warning limit so the comparison with logistic regression would be fair. Logistic regression caught the most groups on 2024 results. We chose logistic regression for the final check because it caught the most groups at 95 warnings.
 
-Proceed to exploratory analysis of historical variation and group uncertainty. Prediction quality remains unknown.
+## 2025 final test
+
+We kept the same 95 places for review and the same saved model so we could compare performance across years. The 2025 answers have now been used for evaluation. Keep future changes separate from this result.
+
+## Explain the saved predictions
+
+We used exact SHAP on probabilities so teachers can read changes in percentage points. Seven inputs make it practical to check every combination. We chose the training averages as the starting point to avoid using future answers. We show the middle warning as a worked example and include every group in the report.
+
+## Teacher review
+
+We wrote skill-specific activities instead of assuming a warning tells us what caused a low score. Past class averages suggest what to check first. We exclude final outcomes from these decisions. A teacher must review each draft. Edits return an approved activity to pending. The offline report exports a separate copy so no decisions are sent automatically.

@@ -1,0 +1,13 @@
+Cluster	District	State	AP_District	Demo_Place	Latitude	Longitude	Location_Use
+Cluster 01	District 1	Andhra Pradesh	Guntur	Guntur	16.3067	80.4365	Synthetic demo
+Cluster 02	District 1	Andhra Pradesh	Guntur	Tenali	16.239	80.645	Synthetic demo
+Cluster 03	District 1	Andhra Pradesh	Guntur	Mangalagiri-Tadepalli	16.43	80.55	Synthetic demo
+Cluster 04	District 1	Andhra Pradesh	Guntur	Ponnur	16.0667	80.5667	Synthetic demo
+Cluster 05	District 2	Andhra Pradesh	Krishna	Machilipatnam	16.18128	81.13021	Synthetic demo
+Cluster 06	District 2	Andhra Pradesh	Krishna	Gudivada	16.43	80.99	Synthetic demo
+Cluster 07	District 2	Andhra Pradesh	Krishna	Pedana	16.2667	81.1667	Synthetic demo
+Cluster 08	District 2	Andhra Pradesh	Krishna	Avanigadda	16.01972	80.92	Synthetic demo
+Cluster 09	District 3	Andhra Pradesh	Prakasam	Ongole	15.506	80.049	Synthetic demo
+Cluster 10	District 3	Andhra Pradesh	Prakasam	Chimakurthy	15.6	79.9	Synthetic demo
+Cluster 11	District 3	Andhra Pradesh	Prakasam	Tangutur	15.35	80.05	Synthetic demo
+Cluster 12	District 3	Andhra Pradesh	Prakasam	Singarayakonda	15.25	80.02028	Synthetic demo

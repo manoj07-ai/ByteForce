@@ -16,7 +16,7 @@ def data():
 
 
 def test_snapshot(data):
-    assert data.shape == (41472, 15)
+    assert data.shape in {(41472, 15), (41472, 22)}
     assert data[ID].nunique() == 2304
     assert data.groupby(YEAR)[ID].nunique().eq(864).all()
     assert data.Score_Pct.isna().sum() == data.Status.isna().sum() == 207
