@@ -156,14 +156,14 @@ page = st.radio("View", ["Overview", "Explore a group", "Teacher review"],
 alerts = view[view.Warning]
 low = view[2025] < 55
 hits = int((view.Warning & low).sum())
-for col, title, value in zip(st.columns(4), ["Groups", "Warnings", "Below 55% in 2025", "Missed groups"],
-                             [len(view), len(alerts), int(low.sum()), int(low.sum()) - hits]):
+for col, title, value in zip(st.columns(3), ["Groups", "Warnings", "Below 55% in 2025"],
+                             [len(view), len(alerts), int(low.sum())]):
     col.metric(title, value)
 
 if page == "Overview":
     st.write(f"**{hits} of {len(alerts)} warnings were correct.** "
              f"{len(alerts)-hits} flagged groups scored 55% or higher. " if len(alerts)
-             else "No warnings in this selection. Check the results for groups we missed.")
+             else "No warnings in this selection.")
     left, right = st.columns(2)
     with left.container(border=True):
         st.subheader("How did scores change?")

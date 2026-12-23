@@ -33,6 +33,10 @@ const TIER_ORDER: Record<RiskTier, number> = {
   Clear: 1,
 };
 
+function outcomeLabel(tier: RiskTier) {
+  return tier === 'Missed' ? 'No warning' : tier;
+}
+
 export function WatchlistPage({ entries, reviews, onReview }: WatchlistPageProps) {
   const [search, setSearch] = useState('');
   const [tierFilter, setTierFilter] = useState<'All' | 'Warnings' | RiskTier>('Warnings');
@@ -107,7 +111,7 @@ export function WatchlistPage({ entries, reviews, onReview }: WatchlistPageProps
         e.grade,
         e.gender,
         `${e.riskScore}%`,
-        e.score, e.tier,
+        e.score, outcomeLabel(e.tier),
         e.shapReason,
         reviews[e.id]?.activity ?? e.recommendedAction,
         reviews[e.id]?.status ?? (e.warning ? 'Pending' : 'Unflagged'),
@@ -140,7 +144,7 @@ export function WatchlistPage({ entries, reviews, onReview }: WatchlistPageProps
             </span>
           </div>
           <p className="mt-0.5 text-[12px] text-[#6B7280]">
-            Showing <span className="tabular-nums font-semibold text-[#111827]">{filtered.length}</span> groups in 2025. Caught and missed groups scored below 55%. False alarms scored at least 55%.
+            Showing <span className="tabular-nums font-semibold text-[#111827]">{filtered.length}</span> groups in 2025. Caught groups scored below 55%. False alarms scored at least 55%.
           </p>
         </div>
 
@@ -159,7 +163,7 @@ export function WatchlistPage({ entries, reviews, onReview }: WatchlistPageProps
 
           {/* Tier pills */}
           <div className="flex items-center rounded-xl border border-[#EAECEF] bg-[#FAFAFB] p-0.5">
-            {(['Warnings', 'All', 'Caught', 'False alarm', 'Missed', 'Clear'] as const).map((tier) => (
+            {(['Warnings', 'All', 'Caught', 'False alarm', 'Clear'] as const).map((tier) => (
               <button
                 key={tier}
                 onClick={() => setTierFilter(tier)}
@@ -319,7 +323,7 @@ export function WatchlistPage({ entries, reviews, onReview }: WatchlistPageProps
                         <span
                           className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${TIER_BADGE[entry.tier]}`}
                         >
-                          {entry.tier} ({entry.score}%)
+                          {outcomeLabel(entry.tier)} ({entry.score}%)
                         </span>
                       </td>
 

@@ -7,7 +7,7 @@ from configs.settings import ROOT, PREDICTIONS
 def test_dashboard():
     app = AppTest.from_file(str(ROOT / "dashboard/app.py"), default_timeout=90).run()
     assert not app.exception
-    assert [m.value for m in app.metric] == ["576", "95", "152", "82"]
+    assert [m.value for m in app.metric] == ["576", "95", "152"]
     app.radio[0].set_value("Teacher review").run()
     assert not app.exception
     group = app.selectbox(key="selected").value
