@@ -9,6 +9,8 @@
 !frontend/public/**
 !requirements-deploy.txt
 !backend/app.py
+!backend/forecast.py
+!src/recommendations/engine.py
 !configs/settings.py
 !src/models/logistic.py
 !src/features/group_features.py

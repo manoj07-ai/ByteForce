@@ -26,7 +26,12 @@ const TABS: { id: TabId; label: string }[] = [
   { id: 'overview', label: 'Overview' },
   { id: 'regional', label: 'Schools & Regions' },
   { id: 'watchlist', label: 'Early-Warning Watchlist' },
-  { id: 'interventions', label: 'Interventions' },
+  { id: 'interventions', label: 'Suggestions' },
+];
+
+const TEACHER_TABS: typeof TABS = [
+  { id: 'overview', label: 'Student progress' },
+  { id: 'forecast', label: 'Predict 2026' },
 ];
 
 export function HeaderFilterBar({
@@ -57,8 +62,8 @@ export function HeaderFilterBar({
       {/* Segmented pill tabs + Global Filter Row */}
       <div className="flex flex-wrap items-center gap-2.5">
         {/* Tabs capsule */}
-        {!teacher && <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-[#EAECEF] bg-white p-1 shadow-[0_1px_2px_rgba(17,24,39,0.03)]">
-          {TABS.map((tab) => {
+        <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-[#EAECEF] bg-white p-1 shadow-[0_1px_2px_rgba(17,24,39,0.03)]">
+          {(teacher ? TEACHER_TABS : TABS).map((tab) => {
             const active = activeTab === tab.id;
             return (
               <button
@@ -74,11 +79,11 @@ export function HeaderFilterBar({
               </button>
             );
           })}
-        </div>}
+        </div>
 
         {/* Filter controls */}
         <div className="flex flex-wrap items-center gap-2">
-          {/* Year selector */}
+          {activeTab !== 'forecast' && (
           <label className="relative flex items-center rounded-xl border border-[#EAECEF] bg-white px-2.5 py-1.5 text-[12.5px] font-medium text-[#111827] shadow-[0_1px_2px_rgba(17,24,39,0.02)] transition hover:border-[#D1D5DB]">
             <Calendar className="mr-1.5 h-3.5 w-3.5 text-[#6B7280]" />
             <select
@@ -90,7 +95,7 @@ export function HeaderFilterBar({
               <option value="all">All six years</option>
               {['2025','2024','2023','2022','2021','2020'].map(y => <option key={y} value={y}>{y}</option>)}
             </select>
-          </label>
+          </label>)}
 
           {/* Grade selector */}
           <label className="relative flex items-center rounded-xl border border-[#EAECEF] bg-white px-2.5 py-1.5 text-[12.5px] font-medium text-[#111827] shadow-[0_1px_2px_rgba(17,24,39,0.02)] transition hover:border-[#D1D5DB]">

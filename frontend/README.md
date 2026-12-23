@@ -1,5 +1,13 @@
 # Student learning dashboard
 
+## Predict 2026
+
+Choose the Teacher role and open **Predict 2026**. Click **Predict 2026** to score the built-in data. The model compares 2025 with 2024 for the same cluster, grade, gender and skill. Students may change. The 95 highest estimated risks across all 576 groups get warnings before filters apply. The 55% score cutoff is experimental. No 2026 outcomes are available.
+
+Select a group and then a student from the selected school. Suggestions use the student's recorded 2025 score for that skill. The 2026 forecast applies to the next same-grade group. No individual risk is predicted.
+
+For custom inputs, upload the full synthetic project CSV or download **Sample CSV**. The server selects the assigned school and year automatically. Keep the 288 synthetic assessment keys for the selected school. The model still predicts at cluster level using saved records from the other school. Edit Score_Pct, Attendance_Pct or PTR, upload the UTF-8 file and click **Predict 2026**. The server uses only the uploaded 2025 rows and the saved 2024 history. Keep attendance consistent across skills for each student. Uploads are processed in memory. Reload to clear the session. Never upload real student information.
+
 Adapted from [gvp-hackthon](https://github.com/saibalanaramsetti-cmd/gvp-hackthon/tree/44ce530). The original React layout now uses the project's FastAPI service.
 
 From the project root, use the Python environment with requirements.txt installed and Node 22.12+ or 24. Run notebooks 02 through 09 if the processed data, trained model or reports are missing.
@@ -24,7 +32,7 @@ Choose a role at the top right and an assignment at the top left. Switching relo
 
 - Teacher opens one school. Search an ID or select any year, grade and gender. Expand a row to see available years, attendance and eight skills. Missing observations display a dash and never count as zero. All years shows the latest matching record per student.
 - Block Officer opens a whole district. Divisional Office opens all districts in one division. Choose Schools & Regions to see schools, filter by mandal and open a school for grade averages. School averages weight each recorded assessment equally. The officer overview averages group means equally.
-- Officers receive no individual records. The model, SHAP and practice suggestions describe cluster groups only. No individual predictions are made.
+- Officers receive no individual records or access to the 2026 forecast. The model, SHAP and practice suggestions describe cluster groups only. No individual predictions are made.
 
 ## Mandal dropdown
 

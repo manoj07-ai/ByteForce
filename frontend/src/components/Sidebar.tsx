@@ -69,7 +69,7 @@ export function Sidebar({
     },
     {
       id: 'interventions',
-      label: 'Interventions',
+      label: 'Suggestions',
       icon: Target,
       active: activeTab === 'interventions',
       onClick: () => onSelectTab('interventions'),

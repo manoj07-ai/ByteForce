@@ -1,7 +1,7 @@
 export type YearFilter = '2020' | '2021' | '2022' | '2023' | '2024' | '2025' | 'all';
 export type GradeFilter = 'All' | 'Grade 4' | 'Grade 5' | 'Grade 6';
 export type GenderFilter = 'All' | 'Boys' | 'Girls';
-export type TabId = 'overview' | 'regional' | 'watchlist' | 'interventions';
+export type TabId = 'overview' | 'regional' | 'watchlist' | 'interventions' | 'forecast';
 export type UserRole = 'Divisional Office' | 'Block Officer' | 'Teacher';
 export type RiskTier = 'Caught' | 'False alarm' | 'Missed' | 'Clear';
 export type Reviews = Record<string, { activity: string; status: 'Pending' | 'Approved' | 'Skipped' }>;

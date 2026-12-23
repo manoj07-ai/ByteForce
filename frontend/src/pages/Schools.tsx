@@ -1,9 +1,10 @@
+import { Forecast } from './Forecast';
 import { Fragment, useState } from 'react';
 import { ChevronDown, GraduationCap } from 'lucide-react';
 import { TopBar } from '../components/TopBar';
 import { HeaderFilterBar } from '../components/HeaderFilterBar';
 import { workspace, switchWorkspace } from '../data/education';
-import type { ClusterNode, GenderFilter, GradeFilter, YearFilter } from '../types/education';
+import type { ClusterNode, GenderFilter, GradeFilter, YearFilter, TabId } from '../types/education';
 
 type Filters = { year: YearFilter; grade: GradeFilter; gender: GenderFilter };
 type Cohort = { year: string; grade: string; gender: string };
@@ -60,6 +61,7 @@ export function SchoolList({ clusters, ...filters }: Filters & { clusters: Clust
 
 export function TeacherView() {
   const rows = workspace.students!;
+  const [tab,setTab] = useState<TabId>(window.location.hash === '#forecast' ? 'forecast' : 'overview');
   const [year,setYear] = useState<YearFilter>('2025');
   const [grade,setGrade] = useState<GradeFilter>('All');
   const [gender,setGender] = useState<GenderFilter>('All');
@@ -77,13 +79,14 @@ export function TeacherView() {
       role="Teacher" onChangeRole={switchWorkspace} highRiskClusters={[]}
       onChangeRegion={() => {}} onNavigateTab={() => {}}/>
     <main className="mx-auto max-w-6xl px-4 py-6">
-      <HeaderFilterBar teacher title={'Student progress · '+workspace.assignment}
-        subtitle={workspace.location+' · Synthetic student records · Observed scores only'}
-        activeTab="overview" onChangeTab={() => {}} year={year} grade={grade} gender={gender}
+      <HeaderFilterBar teacher title={tab==='forecast' ? '2026 forecast / '+workspace.assignment : 'Student progress · '+workspace.assignment}
+        subtitle={tab==='forecast' ? workspace.location+' / Synthetic cluster estimates for both schools. Actual 2026 scores are unknown.' : workspace.location+' · Synthetic student records · Observed scores only'}
+        activeTab={tab} onChangeTab={setTab} year={year} grade={grade} gender={gender}
         onChangeYear={setYear} onChangeGrade={setGrade} onChangeGender={setGender}
         hasActiveFilters={year!=='2025'||grade!=='All'||gender!=='All'||!!search}
         onResetFilters={() => {setYear('2025');setGrade('All');setGender('All');setOpen('');setSearch('')}}/>
-      <section className="bento-card p-5">
+      <div hidden={tab!=='forecast'}><Forecast grade={grade} gender={gender}/></div>
+      <section hidden={tab==='forecast'} className="bento-card p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div><h2 className="font-bold">{roster.size} students</h2>
             <p className="text-xs text-gray-500">Open a student ID for all recorded years. A dash means no record.

@@ -227,7 +227,7 @@ function OfficerView() {
       ? 'Choose a district or mandal to find its schools'
       : activeTab === 'watchlist'
       ? 'Predictive risk scoring with plain-English SHAP explanations and CSV export'
-      : '2025 teacher review · Suggested practice only · No measured intervention effects';
+      : '2025 teacher review · We have not measured how well these suggestions work.';
 
   const scopeSublabel =
     grade === 'All' && gender === 'All' ? 'All Cohorts' : `${grade} · ${gender}`;
@@ -274,6 +274,7 @@ function OfficerView() {
             onResetFilters={resetFilters}
           />
 
+
           {activeTab === 'overview' && (
             <OverviewPage
               masteryRate={currentAgg.masteryRate}
@@ -304,7 +305,7 @@ function OfficerView() {
           )}
 
           {(activeTab === 'watchlist' || activeTab === 'interventions') && year !== 'all' && year !== '2025' &&
-            <div className="bento-card p-5">Predictions and practice plans are available for 2025 only.
+            <div className="bento-card p-5">These historical results cover 2025.
               <button className="ml-3 font-semibold underline" onClick={() => setYear('2025')}>Show 2025</button>
             </div>}
           {activeTab === 'watchlist' && (year === 'all' || year === '2025') && (
@@ -326,7 +327,7 @@ function OfficerView() {
             { id: 'overview' as TabId, label: 'Overview', icon: LayoutDashboard },
             { id: 'regional' as TabId, label: 'Schools', icon: MapPin },
             { id: 'watchlist' as TabId, label: 'Alerts', icon: AlertTriangle },
-            { id: 'interventions' as TabId, label: 'Actions', icon: Target },
+            { id: 'interventions' as TabId, label: 'Suggestions', icon: Target },
           ].map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.id;

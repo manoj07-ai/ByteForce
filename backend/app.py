@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
+from backend.forecast import router as forecast_router
 
 from configs.settings import ROOT, PROCESSED, PREDICTIONS, MODELS
 from src.features.group_features import KEY
@@ -156,7 +157,7 @@ def build_workspaces():
                     for school in cluster["schools"]:
                         workspaces[("Teacher", school)] = dict(
                             location=f"{district['name']} / {block['name']} / {cluster['id']}",
-                            students=students[school], hierarchy=[], entries=[])
+                            clusterId=cluster["id"], students=students[school], hierarchy=[], entries=[])
         for role, name, areas in [
             ("Divisional Office", division["id"], districts),
             *(("Block Officer", district["id"], [district]) for district in districts),
@@ -177,6 +178,7 @@ async def lifespan(app):
 
 
 app = FastAPI(lifespan=lifespan)
+app.include_router(forecast_router)
 
 
 @app.get("/healthz")
