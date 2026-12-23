@@ -101,7 +101,7 @@ export function TopBar({
       <div className="flex min-w-0 flex-wrap items-center gap-1 text-[13px]">
         <Globe2 className="h-4 w-4 text-[#F97316]" />
         <label className="flex items-center gap-2 rounded-lg bg-gray-50 px-2 py-1">
-          <span className="text-xs text-gray-500">Demo {role === 'Teacher' ? 'school' : role === 'Block Officer' ? 'district' : 'division'}</span>
+          <span className="text-xs text-gray-500">{role === 'Divisional Office' ? 'Andhra Pradesh' : role === 'Teacher' ? 'Demo school' : 'Demo district'}</span>
           <select aria-label="Demo assignment" value={workspace.assignment}
             onChange={event => switchWorkspace(role,event.target.value)}
             className="cursor-pointer bg-transparent font-semibold">
